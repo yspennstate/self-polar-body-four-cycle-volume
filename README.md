@@ -1,6 +1,10 @@
 # The volume bounded by the 4-periodic hypersurface of a symplectically self-polar body
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25110804.svg)](https://doi.org/10.5281/zenodo.25110804)
+
 Yitzchak Shmalo (Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem)
+
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25110804
 
 ## Abstract
 
