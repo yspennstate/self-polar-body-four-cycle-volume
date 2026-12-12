@@ -1,0 +1,10 @@
+Method: exact integer polynomials and rational sphere moments.
+Seed: none. Dimensions: 2 and 4. Numerator degrees: 0, 2, 6.
+d=2, numerator_degree=6, radial_exponent=4, terms=0, total_degree=0, mean=0
+d=4, numerator_degree=0, radial_exponent=0, terms=0, total_degree=0, mean=0
+d=4, numerator_degree=2, radial_exponent=0, terms=0, total_degree=0, mean=0
+d=4, numerator_degree=6, radial_exponent=4, terms=41, total_degree=14, mean=-32/7
+p=(1,0,0,0), pointwise difference=-256, averaged Jacobian identity holds
+p=(0,0,1,0), pointwise difference=0, averaged Jacobian identity holds
+p=(1/2,1/2,1/2,1/2), pointwise difference=9, averaged Jacobian identity holds
+epsilon=1/10000, epsilon*Hessian_bound=1/100, relative_error_bound=79999960000/333332666667 < 12/25 < 32/7

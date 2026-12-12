@@ -1,0 +1,353 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\tr}{tr}
+\renewcommand{\Re}{\operatorname{Re}}
+
+\title{The volume bounded by the 4-periodic hypersurface of a symplectically self-polar body}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Berezovik and Bialy showed that the outer billiard of a smooth symplectically self-polar convex body
+$X\subset\R^{2n}$ has an invariant hypersurface $Y$ made of centrally symmetric 4-periodic orbits, and asked how the
+volume bounded by $Y$ is related to the volume of $X$. In the plane the ratio is always $2$, and for the Euclidean ball
+in $\R^{2n}$ it is $2^n$. We show that in $\R^4$ the ratio is not constant: there is a smooth symplectically
+self-polar convex body with positive definite second fundamental form for which the volume bounded by $Y$ is strictly
+less than $4\vol(X)$. The body is an explicit perturbation of the ball, and the proof rests on an exact formula for the
+change in the two volumes in terms of the complex Hessian of the perturbing potential.
+\end{abstract}
+
+\section{Introduction}
+
+Let $\omega$ be the standard symplectic form on $\R^{2n}$. With coordinates $(q_1,p_1,\dots,q_n,p_n)$ let $J$ be the
+rotation $J(q_i,p_i)=(-p_i,q_i)$ in each coordinate plane, so that $\omega(v,w)=\langle Jv,w\rangle$, and $J$ is
+multiplication by $i$ under the identification $z_j=q_j+ip_j$ of $\R^{2n}$ with $\mathbb C^n$. For a convex body $X$
+containing the origin in its interior, the symplectic polar is
+\[
+ X^\omega=\{y\in\R^{2n}:\ \omega(x,y)\le 1\ \text{for every } x\in X\}=JX^\circ,
+\]
+where $X^\circ$ is the Euclidean polar. The body is symplectically self-polar if $X=X^\omega$. Such bodies are
+centrally symmetric \cite[Lemma~3.1]{BK}, so the definition does not change if $\omega(x,y)\le1$ is replaced by
+$|\omega(x,y)|\le1$. Theorem, lemma and question numbers of \cite{BB} and \cite{BK} are those of their arXiv versions. In the plane they are the unit discs of Radon norms. Berezovik and Karasev \cite{BK} showed that
+Mahler's conjecture is equivalent to a lower bound for the volume of symplectically self-polar bodies;
+self-polar polytopes of minimal Ekeland--Hofer--Zehnder capacity were constructed by Berezovik \cite{Be1}, and the space
+of these bodies is contractible \cite{Be2}.
+
+Berezovik and Bialy \cite{BB} studied the outer billiard of such a body. When $\partial X$ is $C^1$, each $x\in\partial X$
+has a unique partner $f(x)\in\partial X$ with $\omega(x,f(x))=1$, and $f\circ f=-\mathrm{id}$ \cite[Lemma~2.2]{BB}. The
+set
+\[
+ Y=\{x+f(x):\ x\in\partial X\}
+\]
+is invariant under the outer billiard map and consists of centrally symmetric 4-periodic orbits \cite[Theorem~3.1]{BB}.
+It is a topological sphere that bounds a star-shaped body containing $X$ \cite[Lemma~4.1 and Theorem~4.2]{BB}; write
+$D(X)$ for that body. Their Question~6.2 asks what $Y$ remembers about $X$, and in particular whether there is a
+non-trivial relation between $\vol(D(X))$ and $\vol(X)$. In dimension two the answer is that $\vol(D(X))=2\vol(X)$ for
+every such body \cite[Question~6.2]{BB}.
+
+The Euclidean unit ball $B\subset\R^{2n}$ is symplectically self-polar. By the equality case of Cauchy--Schwarz the
+partner of $x\in\partial B$ is $Jx$, so $D(B)=(I+J)B$, where $I$ is the identity. Since $(I+J)/\sqrt2$ is orthogonal, $\vol(D(B))=2^n\vol(B)$. The
+following theorem shows that in dimension four the planar identity has no analogue of the form
+$\vol(D(X))=4\vol(X)$.
+
+\begin{theorem}\label{thm:main}
+There is a compact convex body $K\subset\R^4$ with $0$ in its interior, smooth boundary and positive definite second
+fundamental form, such that $K=K^\omega$ and
+\[
+ \vol(D(K))<4\vol(K).
+\]
+\end{theorem}
+
+So, unlike the planar case, the volume bounded by $Y$ is not a fixed multiple of the volume of $X$ in dimension four.
+
+The body is $K=\{x:h(x)\le\frac12\}$ for a function $h$ obtained from $\frac12|x|^2$ by a Legendre-type perturbation
+with the potential $\phi(u)=\Re(z_1^6)/|u|^4$ and parameter $\epsilon=10^{-4}$ (Section~\ref{sec:body}). The
+construction keeps $K$ self-polar for every small $\epsilon$ and gives explicit parametrizations of $K$ and of $D(K)$ by
+the same domain. Comparing the two Jacobians yields an exact identity
+(Lemma~\ref{lem:volume}): $\vol(D(K))-4\vol(K)$ equals $4\epsilon^2$ times the integral of a quadratic expression in the
+Hessian of $\phi$, with no terms of order one, three or four in $\epsilon$. On the unit sphere this expression is
+$-16$ times the determinant of the complex Hessian of $\phi$, whose mean we compute in closed form
+(Lemma~\ref{lem:mean}). The ratio obtained is $4-c\epsilon^2$ with $c>0$, so the deviation from $4$ is small; how far
+the ratio can move from $4$ is discussed in Section~\ref{sec:open}.
+
+\section{The body}\label{sec:body}
+
+Throughout, $u\in\R^4$ has complex coordinates $(z_1,z_2)$, $|u|$ is the Euclidean norm and $\|\cdot\|$ the operator
+norm. For $u\ne0$ put
+\[
+ P(u)=\Re(z_1^6),\qquad \phi(u)=\frac{P(u)}{|u|^4},\qquad G=\nabla\phi,\qquad A=D^2\phi,
+\]
+and $\phi(0)=0$, $G(0)=0$. The function $\phi$ is even and positively homogeneous of degree two, so $G$ is homogeneous
+of degree one, $A$ of degree zero, and $A(u)u=G(u)$. Since $P(iu)=-P(u)$, we have $\phi(Ju)=-\phi(u)$, and
+differentiating,
+\begin{equation}\label{eq:symmetry}
+ G(Ju)=-JG(u),\qquad A(Ju)=-JA(u)J^{-1}.
+\end{equation}
+The gradient and Hessian of $z_1^6$ have norms at most $6|u|^5$ and $30|u|^4$. The gradient of $|u|^{-4}$ has norm
+$4|u|^{-5}$, and its Hessian has eigenvalues $20|u|^{-6}$ in the radial direction and $-4|u|^{-6}$ in the tangential
+ones. With $|P(u)|\le|u|^6$ the product rule gives
+\begin{equation}\label{eq:bounds}
+ |G(u)|\le 10|u|,\qquad \|A(u)\|\le 30+2\cdot 6\cdot 4+20=98<100 .
+\end{equation}
+Integrating $A$ along segments (and splitting a segment at the origin if it passes through it), $G$ is
+$100$-Lipschitz on $\R^4$.
+
+Fix $\epsilon$ with $0<\epsilon\le10^{-4}$ and define
+\[
+ \Phi(u)=u-\epsilon G(u),\qquad V(u)=u+\epsilon G(u).
+\]
+Both maps, and also $u\mapsto u+\epsilon JG(u)$, are the identity plus a $100\epsilon$-Lipschitz map with
+$100\epsilon<1$. Hence they are bi-Lipschitz homeomorphisms of $\R^4$ (the inverse is found by the contraction
+principle), they are smooth diffeomorphisms of $\R^4\setminus\{0\}$, they fix $0$ and are positively homogeneous of degree
+one. Define $h$ by
+\[
+ h(\Phi(u))=\tfrac12\bigl(|u|^2-\epsilon^2|G(u)|^2\bigr).
+\]
+
+\begin{lemma}\label{lem:body}
+The set $K=\{x:h(x)\le\frac12\}$ is a compact convex body with $0$ in its interior, its boundary is smooth with positive
+definite second fundamental form, and $K=K^\omega$. For $x=\Phi(u)\in\partial K$ the partner of $x$ is $\Phi(Ju)=JV(u)$.
+\end{lemma}
+
+\begin{proof}
+Away from the origin, the chain rule together with $A(u)u=G(u)$ and the symmetry of $A(u)$ gives
+\[
+ D(h\circ\Phi)(u)=u-\epsilon^2A(u)G(u)=(I-\epsilon A(u))V(u),\qquad\text{so}\qquad \nabla h(\Phi(u))=V(u).
+\]
+Differentiating again, $D^2h(\Phi(u))=(I+\epsilon A(u))(I-\epsilon A(u))^{-1}$. Its eigenvalues are
+$(1+\epsilon a)/(1-\epsilon a)$ for the eigenvalues $a$ of $A(u)$, and $|\epsilon a|<10^{-2}$, so $D^2h$ is positive
+definite on $\R^4\setminus\{0\}$. At the origin $h$ is differentiable with zero derivative and $\nabla h$ is continuous,
+so $h$ is convex along every segment, including segments through $0$. The function $h$ is even and positively
+homogeneous of degree two, and by \eqref{eq:bounds}, $h(\Phi(u))\ge\frac12(1-100\epsilon^2)|u|^2$ while
+$|\Phi(u)|\le(1+10\epsilon)|u|$; so $h$ is bounded below by a positive multiple of $|x|^2$. Thus $K$ is a compact, centrally
+symmetric convex body with $0$ in its interior. On $\partial K$ we have $\langle x,\nabla h(x)\rangle=2h(x)=1$, so
+$\nabla h\neq0$ there; $\partial K$ is smooth and its second fundamental form is the restriction of
+$D^2h/|\nabla h|$ to the tangent space, which is positive definite.
+
+Since $h$ is convex, even and $2$-homogeneous, $\sqrt{2h}$ is the norm with unit ball $K$, and for $x\in\partial K$ the
+vector $\nabla h(x)$ satisfies $\langle v,\nabla h(x)\rangle\le\sqrt{2h(v)}\le1$ for all $v\in K$, with equality at
+$v=x$. Let $x=\Phi(u)\in\partial K$ and $y=JV(u)$. By \eqref{eq:symmetry}, $\Phi(Ju)=Ju+\epsilon JG(u)=JV(u)=y$, and
+$h(\Phi(Ju))=h(\Phi(u))$ because $|G(Ju)|=|G(u)|$; so $y\in\partial K$. For $v\in K$,
+\[
+ \omega(v,y)=\langle Jv,JV(u)\rangle=\langle v,\nabla h(x)\rangle\le1,
+\]
+with equality at $v=x$. Hence $y\in\partial K^\omega$. As $u$ runs over the boundary of the domain
+$E=\{u:|u|^2-\epsilon^2|G(u)|^2\le1\}$, which is invariant under $u\mapsto Ju$, the points $y=\Phi(Ju)$ run over all of
+$\partial K$. So $\partial K\subseteq\partial K^\omega$; since both bodies are convex with $0$ in the interior, every
+ray from $0$ meets their boundaries at the same point, and $K=K^\omega$. Finally, if $y'\in\partial K$ satisfies
+$\omega(x,y')=1$, then $\langle v,-Jy'\rangle=\omega(v,y')\le1$ on $K$ with equality at $x$, so $-Jy'$ is an outward
+normal of $K$ at $x$ with $\langle x,-Jy'\rangle=1$. The boundary is smooth, so $-Jy'=\nabla h(x)=V(u)$ and $y'=y$.
+\end{proof}
+
+\section{The two volumes}
+
+For a square matrix $M$ let $e_2(M)$ be the sum of its principal $2\times2$ minors, the coefficient of $t^2$ in
+$\det(I+tM)$.
+
+\begin{lemma}\label{lem:volume}
+With $E$ as above,
+\[
+ \vol(D(K))-4\vol(K)=4\epsilon^2\int_E H(u)\,du,\qquad H=e_2(JA)-e_2(A).
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:body}, $K=\Phi(E)$ and $Y=\{\Phi(u)+JV(u):u\in\partial E\}=L(\partial E)$, where
+\[
+ L(u)=\Phi(u)+JV(u)=(I+J)\bigl(u+\epsilon JG(u)\bigr).
+\]
+The map $L$ is a homogeneous bijection and $E$ is the union of the segments from $0$ to $\partial E$, so $D(K)=L(E)$. The
+Jacobians are $D\Phi=I-\epsilon A$ and $DL=(I+J)(I+\epsilon JA)$, and both determinants are positive off the origin: along
+$s\in[0,\epsilon]$ the matrices $I-sA$ and $I+sJA$ stay invertible, and $\det(I+J)=4$. Therefore
+\[
+ \vol(K)=\int_E\det(I-\epsilon A)\,du,\qquad \vol(D(K))=4\int_E\det(I+\epsilon JA)\,du .
+\]
+The polynomial $\det(I+tJA)$ is even in $t$: since $A^{\mathsf T}=A$ and $J^{\mathsf T}=-J$,
+$\det(I-tJA)=\det(I+tAJ)=\det(I+tJA)$. The integral $\int_E\det(I-tA)\,du$ is even in $t$: by \eqref{eq:symmetry},
+$\det(I-tA(Ju))=\det(I+tA(u))$, and the substitution $u\mapsto Ju$ preserves $E$ and Lebesgue measure. The terms of
+degree zero in both are $1$, and the terms of degree four are $t^4\det(JA)=t^4\det A$ and $t^4\det A$. Subtracting, only
+the terms of degree two survive, and $e_2(-A)=e_2(A)$.
+\end{proof}
+
+Note that the identity is exact: it holds for every $\epsilon\in(0,10^{-4}]$, with the domain $E$ depending on
+$\epsilon$.
+
+\section{The mean of the Hessian term}
+
+Write $C=\frac12(A-JAJ)$ and $N=\frac12(A+JAJ)$ for the parts of $A$ that commute and anticommute with $J$. Let
+\[
+ M=\bigl(\partial_{z_a}\partial_{\bar z_b}\phi\bigr)_{a,b=1,2},\qquad
+ \partial_{z_a}=\tfrac12(\partial_{q_a}-i\partial_{p_a}),\quad \partial_{\bar z_a}=\tfrac12(\partial_{q_a}+i\partial_{p_a}),
+\]
+be the complex Hessian of $\phi$, a Hermitian matrix.
+
+\begin{lemma}\label{lem:H}
+$H=-16\det M$.
+\end{lemma}
+
+\begin{proof}
+Using $e_2(T)=\frac12((\tr T)^2-\tr T^2)$: conjugation by $J$ gives $\tr N=\tr(CN)=0$, and $\tr(JA)=0$ because $A$ is
+symmetric and $J$ antisymmetric. Moreover $\tr(A^2)=\tr(C^2)+\tr(N^2)$, while $JC=CJ$ and $JN=-NJ$ give
+$\tr((JA)^2)=-\tr(C^2)+\tr(N^2)$. Hence
+\[
+ H=\tfrac12\bigl(\tr C^2-\tr N^2\bigr)-\tfrac12\bigl((\tr C)^2-\tr C^2-\tr N^2\bigr)=\tr(C^2)-\tfrac12(\tr C)^2 .
+\]
+For real $v$ with complex coordinates $(v_1,v_2)$,
+$\langle Cv,v\rangle=\frac12(\langle Av,v\rangle+\langle AJv,Jv\rangle)=2\sum_{a,b}M_{a\bar b}v_a\bar v_b$, the
+two-dimensional identity $\partial_q^2+\partial_p^2=4\partial_z\partial_{\bar z}$ applied in each direction. So $C$ is
+the real form of $2M$, and if $\mu_1,\mu_2$ are the eigenvalues of $M$, then $C$ has eigenvalues
+$2\mu_1,2\mu_1,2\mu_2,2\mu_2$. Then
+$\tr(C^2)-\frac12(\tr C)^2=8(\mu_1^2+\mu_2^2)-8(\mu_1+\mu_2)^2=-16\mu_1\mu_2$.
+\end{proof}
+
+\begin{lemma}\label{lem:mean}
+$\displaystyle\int_B H(u)\,du=-\frac{32}{7}\vol(B)$.
+\end{lemma}
+
+\begin{proof}
+Since $A$ is homogeneous of degree zero, so is $H$, and $\int_BH=m\vol(B)$, where $m$ is the mean of $H$ over
+$S^3$ with respect to normalized surface measure. Let $s=|z_1|^2+|z_2|^2$, $W=z_1^6s^{-2}$ and
+$Q=(\partial_{z_a}\partial_{\bar z_b}W)_{a,b}$. As $\phi=\frac12(W+\bar W)$ and
+$\partial_{z_a}\partial_{\bar z_b}\bar W=\overline{\partial_{z_b}\partial_{\bar z_a}W}$, we have $M=\frac12(Q+Q^*)$.
+Now $\partial_{\bar z_b}W=-2z_1^6s^{-3}z_b$, and differentiating in $z_a$ and putting $s=1$,
+\[
+ Q_{ab}=-2\bigl(6z_1^5z_b\,\delta_{a1}+z_1^6\delta_{ab}-3z_1^6\bar z_az_b\bigr)\qquad\text{on } S^3.
+\]
+With $t=|z_1|^2$ this gives
+\[
+ Q_{11}=2z_1^6(3t-7),\quad Q_{22}=2z_1^6(2-3t),\quad Q_{12}=2z_1^5z_2(3t-6),\quad Q_{21}=6z_1^7\bar z_2 .
+\]
+Under the rotation $(z_1,z_2)\mapsto e^{i\theta}(z_1,z_2)$ every entry of $Q$ is multiplied by $e^{6i\theta}$. Since
+$\det M=\Re Q_{11}\Re Q_{22}-\frac14|Q_{12}+\overline{Q_{21}}|^2$, averaging over $\theta$ removes the terms carrying
+$e^{\pm12i\theta}$ and leaves
+\[
+ \frac{2\Re(Q_{11}\overline{Q_{22}})-|Q_{12}|^2-|Q_{21}|^2}{4}
+ =2t^6(3t-7)(2-3t)-t^5(1-t)(3t-6)^2-9t^7(1-t)=-36t^5+44t^6 .
+\]
+In the coordinates $(\sqrt t\,e^{i\alpha},\sqrt{1-t}\,e^{i\beta})$, $0<t<1$, the surface measure of $S^3$ is
+$\frac12\,dt\,d\alpha\,d\beta$, so $t$ is uniformly distributed on $[0,1]$. Hence the mean of $\det M$ over $S^3$ is
+$-\frac{36}{6}+\frac{44}{7}=\frac27$, and by Lemma~\ref{lem:H}, $m=-\frac{32}{7}$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Take $\epsilon=10^{-4}$ and put $b=100\epsilon^2=10^{-6}$. By \eqref{eq:bounds}, $|u|^2(1-b)\le|u|^2-\epsilon^2|G(u)|^2\le|u|^2$,
+so $B\subseteq E\subseteq(1-b)^{-1/2}B$. Each principal $2\times2$ minor of $A$ or of $JA$ is bounded by the square of
+the norm of the corresponding compression, so by \eqref{eq:bounds} it is at most $100^2$ in absolute value, and
+$|H|\le12\cdot100^2$. Since $(1-b)^{-2}-1=b(2-b)/(1-b)^2<4b$,
+\[
+ \Bigl|\int_EH\,du-\int_BH\,du\Bigr|\le 12\cdot 100^2\bigl((1-b)^{-2}-1\bigr)\vol(B)<12\cdot100^2\cdot4\cdot10^{-6}\vol(B)
+ =\frac{12}{25}\vol(B).
+\]
+With Lemma~\ref{lem:mean}, $\int_EH\,du<(-\frac{32}{7}+\frac{12}{25})\vol(B)<0$, and Lemma~\ref{lem:volume} gives
+$\vol(D(K))<4\vol(K)$. Lemma~\ref{lem:body} supplies the other properties of $K$. \qed
+
+\begin{remark}
+The same argument works for every $\epsilon\in(0,10^{-4}]$: the error bound is then $48\cdot10^{6}\epsilon^2\vol(B)$,
+at most $\frac{12}{25}\vol(B)$. Since $\vol(K)=\vol(B)(1+O(\epsilon^2))$, the ratio is
+$\vol(D(K))/\vol(K)=4-\frac{128}{7}\epsilon^2+O(\epsilon^4)$. Replacing $\phi$ by $-\phi$ gives the same second-order
+term, because $H$ is quadratic in $A$.
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item Let $n\ge2$. Is $\vol(D(X))\le 2^n\vol(X)$ for every smooth symplectically self-polar body $X\subset\R^{2n}$,
+with equality only for the images of the ball under linear symplectic maps? The method here is perturbative and says nothing far
+from the ball. Near the ball, by Lemmas~\ref{lem:volume} and~\ref{lem:H}, a perturbation with
+$\vol(D(X))>4\vol(X)$ in $\R^4$ would need a potential whose complex Hessian has negative mean determinant on $S^3$;
+we do not know whether such a potential exists among those satisfying $\phi(Ju)=-\phi(u)$.
+\item What is the range of $\vol(D(X))/\vol(X)$ over symplectically self-polar bodies in $\R^4$? It is a function on a
+contractible space \cite{Be2}, but its continuity in the Hausdorff topology, and its behaviour near the polytopes of
+\cite{Be1}, are not addressed here.
+\item The second part of \cite[Question~6.2]{BB}: is there a relation between $Y$ and other invariants of $X$, such as
+its Ekeland--Hofer--Zehnder capacity or its systole?
+\item Does the conclusion of Theorem~\ref{thm:main} hold in every dimension $2n\ge4$? The construction of
+Section~\ref{sec:body} and the evenness argument of Lemma~\ref{lem:volume} extend, but in dimension $2n$ the coefficient
+of $\epsilon^2$ is again a quadratic expression in $A$ whose mean over $S^{2n-1}$ has to be computed for a suitable
+potential, and we have done this only for $n=2$.
+\end{enumerate}
+
+\section*{Code and data availability}
+No computation is needed for the proof. The script \texttt{check\_volume.py} (Python~3, standard library only) checks
+the identities used in the proof with exact rational arithmetic: it expands the real Hessian of $\phi$ as a rational
+function, verifies that the sphere mean of $H$ is $-\frac{32}{7}$ by exact polynomial moments, checks the averaged
+Jacobian identity behind Lemma~\ref{lem:volume} at sample points, repeats the computation for the unperturbed and
+quadratic cases and for the planar analogue (where the mean is $0$), and evaluates the error bound. Its output is
+\texttt{CHECK.log}. Both are distributed with the source files at
+\url{https://github.com/yspennstate/self-polar-body-four-cycle-volume}. The work used Math Brain~\cite{MathBrainRepo}.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics; the author chose the
+project and its list of problems, from which Question~6.2 of Berezovik and Bialy \cite{BB} was taken. Three AI
+sessions worked on it: two OpenAI Codex sessions (model gpt-6.2-sol) and one Claude Opus 5.5 (Anthropic) session, which
+consulted a second Claude model acting as reviewer. One
+Codex session gave the construction, the proof of Theorem~\ref{thm:main} and the exact check script; the other refereed
+the written proof and recomputed the sphere integral by an independent real divergence identity. The Claude session checked the proof by hand, including the entries of the complex Hessian,
+checked the citations against the sources (the arXiv records and bibliographic databases), and wrote the present text
+and the open problems. The script \texttt{check\_volume.py} was run and its output is in the repository. The construction
+and the result are new; the setting, the hypersurface $Y$, its properties and the question are those of Berezovik and
+Bialy \cite{BB}. No proof assistant was used. The human author directed and authorized the final release of this
+paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole scholarly
+responsibility.
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\begin{thebibliography}{9}
+\bibitem{BB}
+M.~Berezovik and M.~Bialy, \emph{Outer billiards of symplectically self-polar convex bodies}, Math.\ Ann.\
+\textbf{394} (2026), no.~1, Paper No.~5. \url{https://doi.org/10.1007/s00208-026-03400-0}; arXiv:2501.12165.
+
+\bibitem{BK}
+M.~Berezovik and R.~Karasev, \emph{Symplectic polarity and Mahler's conjecture}, Israel J.\ Math.\ (2025).
+\url{https://doi.org/10.1007/s11856-025-2852-9}; arXiv:2211.14630.
+
+\bibitem{Be1}
+M.~Berezovik, \emph{Symplectically self-polar polytopes of minimal capacity}, Ann.\ Math.\ Qu\'e.\ \textbf{49} (2025),
+335--353. \url{https://doi.org/10.1007/s40316-025-00251-0}.
+
+\bibitem{Be2}
+M.~Berezovik, \emph{Contractibility of space of symplectically self-polar convex bodies}, arXiv:2608.13280, 2026.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\end{document}
