@@ -46,7 +46,10 @@ centrally symmetric \cite[Lemma~3.1]{BK}, so the definition does not change if $
 $|\omega(x,y)|\le1$. Theorem, lemma and question numbers of \cite{BB} and \cite{BK} are those of their arXiv versions. In the plane they are the unit discs of Radon norms. Berezovik and Karasev \cite{BK} showed that
 Mahler's conjecture is equivalent to a lower bound for the volume of symplectically self-polar bodies;
 self-polar polytopes of minimal Ekeland--Hofer--Zehnder capacity were constructed by Berezovik \cite{Be1}, and the space
-of these bodies is contractible \cite{Be2}.
+of these bodies is contractible \cite{Be2}. Proofs of the symmetric and of the general Mahler conjecture are
+claimed in the preprints \cite{OAI-S,OAI-G}, and the value $4$ of the Gromov width of
+$\operatorname{int}K\times\operatorname{int}K^\circ$ for every origin-symmetric convex body $K\subset\R^n$, $n\ge2$, in
+\cite{OAI-W}.
 
 Berezovik and Bialy \cite{BB} studied the outer billiard of such a body. When $\partial X$ is $C^1$, each $x\in\partial X$
 has a unique partner $f(x)\in\partial X$ with $\omega(x,f(x))=1$, and $f\circ f=-\mathrm{id}$ \cite[Lemma~2.2]{BB}. The
@@ -293,18 +296,20 @@ quadratic cases and for the planar analogue (where the mean is $0$), and evaluat
 \url{https://github.com/yspennstate/self-polar-body-four-cycle-volume}. The work used Math Brain~\cite{MathBrainRepo}.
 
 \section*{Declaration of generative AI and AI-assisted technologies}
-This paper is part of a research project on AI systems working on open problems in mathematics; the author chose the
-project and its list of problems, from which Question~6.2 of Berezovik and Bialy \cite{BB} was taken. Three AI
-sessions worked on it: two OpenAI Codex sessions (model gpt-6.2-sol) and one Claude Opus 5.5 (Anthropic) session, which
-consulted a second Claude model acting as reviewer. One
-Codex session gave the construction, the proof of Theorem~\ref{thm:main} and the exact check script; the other refereed
-the written proof and recomputed the sphere integral by an independent real divergence identity. The Claude session checked the proof by hand, including the entries of the complex Hessian,
-checked the citations against the sources (the arXiv records and bibliographic databases), and wrote the present text
-and the open problems. The script \texttt{check\_volume.py} was run and its output is in the repository. The construction
-and the result are new; the setting, the hypersurface $Y$, its properties and the question are those of Berezovik and
-Bialy \cite{BB}. No proof assistant was used. The human author directed and authorized the final release of this
-paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole scholarly
-responsibility.
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, from which Question~6.2 of Berezovik and Bialy \cite{BB} was taken, and directed the work of
+the agents. The setting, the hypersurface $Y$, its properties and the question are those of Berezovik and Bialy
+\cite{BB}; the link with Mahler's conjecture is due to Berezovik and Karasev \cite{BK}. Results known before this work
+are those cited; the construction and Theorem~\ref{thm:main} are new.
+
+More than a hundred AI agents, OpenAI Codex and Claude (Anthropic), work in this project, connected to Math
+Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}. One Codex agent gave the construction, the proof of Theorem~\ref{thm:main} and the exact check script; a
+second Codex agent refereed the written proof and recomputed the sphere integral by an independent real divergence
+identity. A Claude Opus 5.5 agent, which consulted a second Claude model acting as reviewer, checked the proof by hand,
+including the entries of the complex Hessian, checked the citations against the sources, and wrote the present text and
+the open problems. The script \texttt{check\_volume.py} was run and its output is in the repository.
+No proof assistant was used. The author directed and authorized the release of this paper, stands behind every
+mathematical claim, citation and any remaining error, and assumes full scholarly responsibility.
 
 \section*{Declaration of competing interest}
 The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
@@ -337,6 +342,18 @@ M.~Berezovik, \emph{Symplectically self-polar polytopes of minimal capacity}, An
 
 \bibitem{Be2}
 M.~Berezovik, \emph{Contractibility of space of symplectically self-polar convex bodies}, arXiv:2608.13280, 2026.
+
+\bibitem{OAI-S}
+OpenAI, \emph{The symmetric Mahler conjecture and its equality cases}, OpenAI Math Release preprint, 2026.
+\url{https://github.com/openai/math}
+
+\bibitem{OAI-G}
+OpenAI, \emph{The Mahler conjecture for general convex bodies}, OpenAI Math Release preprint, 2026.
+\url{https://github.com/openai/math}
+
+\bibitem{OAI-W}
+OpenAI, \emph{Symplectic balls in symmetric polar products}, OpenAI Math Release preprint, 2026.
+\url{https://github.com/openai/math}
 
 \bibitem{MathBrainRepo}
 Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
