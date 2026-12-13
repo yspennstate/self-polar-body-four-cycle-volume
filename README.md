@@ -6,6 +6,8 @@ Yitzchak Shmalo (Einstein Institute of Mathematics and the Rachel and Selim Beni
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.25110804
 
+Current version on Zenodo: https://doi.org/10.5281/zenodo.25160074
+
 ## Abstract
 
 Berezovik and Bialy showed that the outer billiard of a smooth symplectically self-polar convex body $X\subset\mathbb{R}^{2n}$ has an invariant hypersurface $Y$ made of centrally symmetric 4-periodic orbits, and asked how the volume bounded by $Y$ is related to the volume of $X$. In the plane the ratio is always $2$, and for the Euclidean ball in $\mathbb{R}^{2n}$ it is $2^n$. We show that in $\mathbb{R}^4$ the ratio is not constant: there is a smooth symplectically self-polar convex body with positive definite second fundamental form for which the volume bounded by $Y$ is strictly less than $4\mathrm{vol}(X)$. The body is an explicit perturbation of the ball, and the proof rests on an exact formula for the change in the two volumes in terms of the complex Hessian of the perturbing potential.
